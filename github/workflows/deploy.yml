@@ -39,7 +39,10 @@ jobs:
         run: flutter pub get
 
       - name: Build Flutter Web
-        run: flutter build web --release --base-href "/GENERADOR-DE-HORARIOS/" --web-content-hash
+        run: |
+          flutter build web --release \
+            --base-href "/Generador-de-horarios/" \
+            --dart-define=SEED_DATA_VERSION=${{ github.sha }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

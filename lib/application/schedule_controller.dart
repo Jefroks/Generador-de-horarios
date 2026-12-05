@@ -35,20 +35,25 @@ class ScheduleController extends ChangeNotifier {
     return selectedCandidates;
   }
 
-  Future<void> load() async {
-    isLoading = true;
-    notifyListeners();
+Future<void> load() async {
+  isLoading = true;
+  notifyListeners();
 
+  try {
     options = await repository.getAll();
 
     selectedCandidateIds = <String>{};
     selectedCombinationIndex = 0;
 
     generateCombinations();
-
+  } catch (error, stackTrace) {
+    debugPrint('Error al cargar horarios: $error');
+    debugPrintStack(stackTrace: stackTrace);
+  } finally {
     isLoading = false;
     notifyListeners();
   }
+}
 
   Future<void> reloadFromPublishedSeed() async {
     isLoading = true;
