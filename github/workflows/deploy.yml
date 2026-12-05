@@ -58,3 +58,8 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Validate JSON structure
+        run: |
+          jq -e 'type == "array" and all(.[]; type == "object")' web/data/professors_seed.json
+          jq -e 'type == "array" and all(.[]; type == "object")' assets/data/professors_seed.json
