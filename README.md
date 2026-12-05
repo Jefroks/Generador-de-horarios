@@ -5,8 +5,7 @@ Aplicación Flutter Web local-first para capturar profesores, materias, días y 
 ## Características
 
 - Horario base: lunes a viernes, de 07:00 a 21:00.
-- Entrada de hora con HTML `input type="time"` en formato 24 horas.
-- Base de datos local usando JSON.
+- Datos precargados en JSON.
 - Vista responsiva: en escritorio usa panel lateral + calendario; en móvil usa navegación inferior entre `Horario` y `Opciones`.
 - Calendario con scroll horizontal y vertical para pantallas pequeñas.
 - Generación automática de combinaciones válidas: elige una opción por materia y descarta empalmes.
@@ -81,34 +80,4 @@ Ejemplo:
 }
 ```
 
-## Ejecutar localmente
 
-```bash
-flutter pub get
-flutter run -d chrome
-```
-
-## Probar vista móvil
-
-En Chrome:
-
-1. Ejecuta `flutter run -d chrome`.
-2. Abre DevTools.
-3. Activa el modo dispositivo móvil.
-4. Prueba anchos entre 360 px y 430 px.
-
-## Desplegar en GitHub Pages
-
-El workflow ya está en:
-
-```txt
-.github/workflows/deploy.yml
-```
-
-La línea importante es:
-
-```bash
-flutter build web --release --base-href "/Generador-de-horarios/" --pwa-strategy=none --dart-define=SEED_DATA_VERSION=${{ github.sha }}
-```
-
-Si tu repositorio cambia de nombre, modifica el `base-href`.

@@ -239,7 +239,7 @@ class _DayColumn extends StatelessWidget {
                 height: hourHeight,
                 decoration: BoxDecoration(
                   border: Border(
-                    bottom: BorderSide(color: Theme.of(context).dividerColor.withOpacity(0.6)),
+                    bottom: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.6)),
                   ),
                 ),
               );
@@ -285,7 +285,7 @@ class _ClassBlock extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(compact ? 6 : 8),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.18),
+        color: color.withValues(alpha: 0.18),
         border: Border.all(color: color, width: 1.2),
         borderRadius: BorderRadius.circular(compact ? 10 : 12),
       ),
