@@ -226,5 +226,363 @@
       {"day": "tuesday", "start": "17:00", "end": "19:00"},
       {"day": "thursday", "start": "17:00", "end": "19:00"}
     ]
+  },
+  {
+    "id": "admin-calidad-oo1-lira-gutierrez",
+    "subject": "Administración de la Calidad",
+    "professor": "Armando Lira Gutiérrez",
+    "section": "OO1",
+    "nrc": "41240",
+    "sessions": [
+      {"day": "monday", "start": "08:00", "end": "09:00"},
+      {"day": "tuesday", "start": "08:00", "end": "09:00"},
+      {"day": "wednesday", "start": "08:00", "end": "09:00"},
+      {"day": "thursday", "start": "08:00", "end": "09:00"}
+    ]
+  },
+  {
+    "id": "admin-calidad-oo2-lira-gutierrez",
+    "subject": "Administración de la Calidad",
+    "professor": "Armando Lira Gutiérrez",
+    "section": "OO2",
+    "nrc": "41259",
+    "sessions": [
+      {"day": "monday", "start": "09:00", "end": "10:00"},
+      {"day": "tuesday", "start": "09:00", "end": "10:00"},
+      {"day": "wednesday", "start": "09:00", "end": "10:00"},
+      {"day": "thursday", "start": "09:00", "end": "10:00"}
+    ]
+  },
+  {
+    "id": "admin-calidad-oo3-palacios-polo",
+    "subject": "Administración de la Calidad",
+    "professor": "María del Pilar Guadalupe Palacios Polo",
+    "section": "OO3",
+    "nrc": "41263",
+    "sessions": [
+      {"day": "monday", "start": "13:00", "end": "14:00"},
+      {"day": "tuesday", "start": "13:00", "end": "14:00"},
+      {"day": "wednesday", "start": "13:00", "end": "14:00"},
+      {"day": "thursday", "start": "13:00", "end": "14:00"}
+    ]
+  },
+  {
+    "id": "admin-calidad-oo4-diaz-perez",
+    "subject": "Administración de la Calidad",
+    "professor": "Ricardo Díaz Pérez",
+    "section": "OO4",
+    "nrc": "41269",
+    "sessions": [
+      {"day": "monday", "start": "17:00", "end": "18:00"},
+      {"day": "tuesday", "start": "17:00", "end": "18:00"},
+      {"day": "wednesday", "start": "17:00", "end": "18:00"},
+      {"day": "thursday", "start": "17:00", "end": "18:00"}
+    ]
+  },
+  {
+    "id": "comportamiento-consumidor-oo1-galaz-vega",
+    "subject": "Comportamiento del Consumidor",
+    "professor": "Rosa de las Nieves Galaz Vega",
+    "section": "OO1",
+    "nrc": "43841",
+    "sessions": [
+      {"day": "monday", "start": "11:00", "end": "12:00"},
+      {"day": "tuesday", "start": "11:00", "end": "12:00"},
+      {"day": "wednesday", "start": "11:00", "end": "12:00"},
+      {"day": "thursday", "start": "11:00", "end": "12:00"}
+    ]
+  },
+  {
+    "id": "comportamiento-consumidor-oo2-velazquez-de-la-rosa",
+    "subject": "Comportamiento del Consumidor",
+    "professor": "Ylda Celia Velázquez de la Rosa",
+    "section": "OO2",
+    "nrc": "43844",
+    "sessions": [
+      {"day": "monday", "start": "14:00", "end": "15:00"},
+      {"day": "tuesday", "start": "14:00", "end": "15:00"},
+      {"day": "wednesday", "start": "14:00", "end": "15:00"},
+      {"day": "thursday", "start": "14:00", "end": "15:00"}
+    ]
+  },
+  {
+    "id": "comportamiento-consumidor-oo3-velazquez-de-la-rosa",
+    "subject": "Comportamiento del Consumidor",
+    "professor": "Ylda Celia Velázquez de la Rosa",
+    "section": "OO3",
+    "nrc": "43848",
+    "sessions": [
+      {"day": "monday", "start": "16:00", "end": "17:00"},
+      {"day": "tuesday", "start": "16:00", "end": "17:00"},
+      {"day": "wednesday", "start": "16:00", "end": "17:00"},
+      {"day": "thursday", "start": "16:00", "end": "17:00"}
+    ]
+  },
+  {
+    "id": "entorno-legal-negocios-oo1-benitez-armenta",
+    "subject": "Entorno Legal de los Negocios",
+    "professor": "Jaime Francisco Benítez Armenta",
+    "section": "OO1",
+    "nrc": "47898",
+    "sessions": [
+      {"day": "monday", "start": "19:00", "end": "20:00"},
+      {"day": "tuesday", "start": "19:00", "end": "20:00"},
+      {"day": "wednesday", "start": "19:00", "end": "20:00"},
+      {"day": "thursday", "start": "19:00", "end": "20:00"}
+    ]
+  },
+  {
+    "id": "entorno-legal-negocios-oo2-benitez-armenta",
+    "subject": "Entorno Legal de los Negocios",
+    "professor": "Jaime Francisco Benítez Armenta",
+    "section": "OO2",
+    "nrc": "47952",
+    "sessions": [
+      {"day": "monday", "start": "17:00", "end": "18:00"},
+      {"day": "tuesday", "start": "17:00", "end": "18:00"},
+      {"day": "wednesday", "start": "17:00", "end": "18:00"},
+      {"day": "thursday", "start": "17:00", "end": "18:00"}
+    ]
+  },
+  {
+    "id": "entorno-legal-negocios-oo3-largo-perez",
+    "subject": "Entorno Legal de los Negocios",
+    "professor": "Álvaro Largo Pérez",
+    "section": "OO3",
+    "nrc": "47958",
+    "sessions": [
+      {"day": "monday", "start": "14:00", "end": "15:00"},
+      {"day": "tuesday", "start": "14:00", "end": "15:00"},
+      {"day": "wednesday", "start": "14:00", "end": "15:00"},
+      {"day": "thursday", "start": "14:00", "end": "15:00"}
+    ]
+  },
+  {
+    "id": "entorno-legal-negocios-oo4-mena-arrazola",
+    "subject": "Entorno Legal de los Negocios",
+    "professor": "Mario Luis Mena Arrazola",
+    "section": "OO4",
+    "nrc": "47966",
+    "sessions": [
+      {"day": "monday", "start": "11:00", "end": "12:00"},
+      {"day": "tuesday", "start": "11:00", "end": "12:00"},
+      {"day": "wednesday", "start": "11:00", "end": "12:00"},
+      {"day": "thursday", "start": "11:00", "end": "12:00"}
+    ]
+  },
+  {
+    "id": "entorno-legal-negocios-oo5-ambriz-morales",
+    "subject": "Entorno Legal de los Negocios",
+    "professor": "Jesús Ambriz Morales",
+    "section": "OO5",
+    "nrc": "47975",
+    "sessions": [
+      {"day": "monday", "start": "18:00", "end": "19:00"},
+      {"day": "tuesday", "start": "18:00", "end": "19:00"},
+      {"day": "wednesday", "start": "18:00", "end": "19:00"},
+      {"day": "thursday", "start": "18:00", "end": "19:00"}
+    ]
+  },
+  {
+    "id": "medios-digitales-oo1-torres-camacho",
+    "subject": "Medios Digitales para Posicionar a la Empresa",
+    "professor": "Tania Guadalupe Torres Camacho",
+    "section": "OO1",
+    "nrc": "51260",
+    "sessions": [
+      {"day": "friday", "start": "09:00", "end": "13:00"}
+    ]
+  },
+  {
+    "id": "medios-digitales-oo2-zenteno-vazquez",
+    "subject": "Medios Digitales para Posicionar a la Empresa",
+    "professor": "Ana Claudia Zenteno Vázquez",
+    "section": "OO2",
+    "nrc": "51276",
+    "sessions": [
+      {"day": "monday", "start": "08:00", "end": "09:00"},
+      {"day": "tuesday", "start": "08:00", "end": "09:00"},
+      {"day": "wednesday", "start": "08:00", "end": "09:00"},
+      {"day": "thursday", "start": "08:00", "end": "09:00"}
+    ]
+  },
+  {
+    "id": "medios-digitales-oo3-santiago-diaz",
+    "subject": "Medios Digitales para Posicionar a la Empresa",
+    "professor": "María del Carmen Santiago Díaz",
+    "section": "OO3",
+    "nrc": "51278",
+    "sessions": [
+      {"day": "monday", "start": "11:00", "end": "12:00"},
+      {"day": "tuesday", "start": "11:00", "end": "12:00"},
+      {"day": "wednesday", "start": "11:00", "end": "12:00"},
+      {"day": "thursday", "start": "11:00", "end": "12:00"}
+    ]
+  },
+  {
+    "id": "medios-digitales-oo4-tlaczani-conde",
+    "subject": "Medios Digitales para Posicionar a la Empresa",
+    "professor": "Esther Tlaczani Conde",
+    "section": "OO4",
+    "nrc": "51280",
+    "sessions": [
+      {"day": "monday", "start": "09:00", "end": "10:00"},
+      {"day": "tuesday", "start": "09:00", "end": "10:00"},
+      {"day": "wednesday", "start": "09:00", "end": "10:00"},
+      {"day": "thursday", "start": "09:00", "end": "10:00"}
+    ]
+  },
+  {
+    "id": "medios-digitales-oo5-garcia-caraveo",
+    "subject": "Medios Digitales para Posicionar a la Empresa",
+    "professor": "José Lázaro García Caraveo",
+    "section": "OO5",
+    "nrc": "51284",
+    "sessions": [
+      {"day": "monday", "start": "18:00", "end": "19:00"},
+      {"day": "tuesday", "start": "18:00", "end": "19:00"},
+      {"day": "wednesday", "start": "18:00", "end": "19:00"},
+      {"day": "thursday", "start": "18:00", "end": "19:00"}
+    ]
+  },
+  {
+    "id": "plan-negocios-oo1-casarrubias-sanchez",
+    "subject": "Plan de Negocios",
+    "professor": "César Guadalupe Casarrubias Sánchez",
+    "section": "OO1",
+    "nrc": "52245",
+    "sessions": [
+      {"day": "monday", "start": "09:00", "end": "10:00"},
+      {"day": "tuesday", "start": "09:00", "end": "10:00"},
+      {"day": "wednesday", "start": "09:00", "end": "10:00"},
+      {"day": "thursday", "start": "09:00", "end": "10:00"}
+    ]
+  },
+  {
+    "id": "plan-negocios-oo2-tlaczani-romero",
+    "subject": "Plan de Negocios",
+    "professor": "Diana Paulina Tlaczani Romero",
+    "section": "OO2",
+    "nrc": "52250",
+    "sessions": [
+      {"day": "monday", "start": "11:00", "end": "12:00"},
+      {"day": "tuesday", "start": "11:00", "end": "12:00"},
+      {"day": "wednesday", "start": "11:00", "end": "12:00"},
+      {"day": "thursday", "start": "11:00", "end": "12:00"}
+    ]
+  },
+  {
+    "id": "plan-negocios-oo3-montes-becerra",
+    "subject": "Plan de Negocios",
+    "professor": "José Emiliano Andrés Montes Becerra",
+    "section": "OO3",
+    "nrc": "52252",
+    "sessions": [
+      {"day": "monday", "start": "08:00", "end": "09:00"},
+      {"day": "tuesday", "start": "08:00", "end": "09:00"},
+      {"day": "wednesday", "start": "08:00", "end": "09:00"},
+      {"day": "thursday", "start": "08:00", "end": "09:00"}
+    ]
+  },
+  {
+    "id": "plan-negocios-oo4-pineda-guerrero",
+    "subject": "Plan de Negocios",
+    "professor": "Gabriel Gilberto Pineda Guerrero",
+    "section": "OO4",
+    "nrc": "52257",
+    "sessions": [
+      {"day": "monday", "start": "12:00", "end": "13:00"},
+      {"day": "tuesday", "start": "12:00", "end": "13:00"},
+      {"day": "wednesday", "start": "12:00", "end": "13:00"},
+      {"day": "thursday", "start": "12:00", "end": "13:00"}
+    ]
+  },
+  {
+    "id": "estadistica-negocios-oo1-morales-gonzalez",
+    "subject": "Estadística Aplicada a los Negocios",
+    "professor": "Justino Morales González",
+    "section": "OO1",
+    "nrc": "48261",
+    "sessions": [
+      {"day": "monday", "start": "14:00", "end": "15:00"},
+      {"day": "tuesday", "start": "14:00", "end": "15:00"},
+      {"day": "wednesday", "start": "14:00", "end": "15:00"},
+      {"day": "thursday", "start": "14:00", "end": "15:00"}
+    ]
+  },
+  {
+    "id": "estadistica-negocios-oo2-morales-gonzalez",
+    "subject": "Estadística Aplicada a los Negocios",
+    "professor": "Justino Morales González",
+    "section": "OO2",
+    "nrc": "48268",
+    "sessions": [
+      {"day": "monday", "start": "11:00", "end": "12:00"},
+      {"day": "tuesday", "start": "11:00", "end": "12:00"},
+      {"day": "wednesday", "start": "11:00", "end": "12:00"},
+      {"day": "thursday", "start": "11:00", "end": "12:00"}
+    ]
+  },
+  {
+    "id": "estadistica-negocios-oo3-marquez-camarillo",
+    "subject": "Estadística Aplicada a los Negocios",
+    "professor": "Rufino Asunción Márquez Camarillo",
+    "section": "OO3",
+    "nrc": "48273",
+    "sessions": [
+      {"day": "monday", "start": "07:00", "end": "08:00"},
+      {"day": "tuesday", "start": "07:00", "end": "08:00"},
+      {"day": "wednesday", "start": "07:00", "end": "08:00"},
+      {"day": "thursday", "start": "07:00", "end": "08:00"}
+    ]
+  },
+  {
+    "id": "estadistica-negocios-oo4-perez-solis",
+    "subject": "Estadística Aplicada a los Negocios",
+    "professor": "Araceli Bertha Pérez Solís",
+    "section": "OO4",
+    "nrc": "48279",
+    "sessions": [
+      {"day": "monday", "start": "17:00", "end": "18:00"},
+      {"day": "tuesday", "start": "17:00", "end": "18:00"},
+      {"day": "wednesday", "start": "17:00", "end": "18:00"},
+      {"day": "thursday", "start": "17:00", "end": "18:00"}
+    ]
+  },
+  {
+    "id": "estadistica-negocios-oo5-perez-solis",
+    "subject": "Estadística Aplicada a los Negocios",
+    "professor": "Araceli Bertha Pérez Solís",
+    "section": "OO5",
+    "nrc": "48283",
+    "sessions": [
+      {"day": "friday", "start": "14:00", "end": "18:00"}
+    ]
+  },
+  {
+    "id": "valor-compartido-oo1-gonzalez-trejo",
+    "subject": "Creación del Valor Compartido",
+    "professor": "José Roberto González Trejo",
+    "section": "OO1",
+    "nrc": "44700",
+    "sessions": [
+      {"day": "monday", "start": "13:00", "end": "14:00"},
+      {"day": "tuesday", "start": "13:00", "end": "14:00"},
+      {"day": "wednesday", "start": "13:00", "end": "14:00"},
+      {"day": "thursday", "start": "13:00", "end": "14:00"}
+    ]
+  },
+  {
+    "id": "valor-compartido-oo2-vazquez-sanchez",
+    "subject": "Creación del Valor Compartido",
+    "professor": "Rosa Adriana Vázquez Sánchez",
+    "section": "OO2",
+    "nrc": "44703",
+    "sessions": [
+      {"day": "monday", "start": "18:00", "end": "19:00"},
+      {"day": "tuesday", "start": "18:00", "end": "19:00"},
+      {"day": "wednesday", "start": "18:00", "end": "19:00"},
+      {"day": "thursday", "start": "18:00", "end": "19:00"}
+    ]
   }
 ]
