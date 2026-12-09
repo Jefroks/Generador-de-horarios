@@ -631,5 +631,33 @@
       {"day": "wednesday", "start": "18:00", "end": "19:00"},
       {"day": "thursday", "start": "18:00", "end": "19:00"}
     ]
+  },
+    {
+    "id": "admin-pymes-oo1-aceves-cabrera",
+    "subject": "Administración y gestión de PYMES",
+    "program": "business-administration",
+    "professor": "Luis Fernando Aceves Cabrera",
+    "section": "OO1",
+    "nrc": "42423",
+    "sessions": [
+      {"day": "monday", "start": "13:00", "end": "14:00"},
+      {"day": "tuesday", "start": "13:00", "end": "14:00"},
+      {"day": "wednesday", "start": "13:00", "end": "14:00"},
+      {"day": "thursday", "start": "13:00", "end": "14:00"}
+    ]
+  },
+  {
+    "id": "admin-pymes-oo2-jaime-ursua",
+    "subject": "Administración y gestión de PYMES",
+    "program": "business-administration",
+    "professor": "Rosa Maria jaime Ursua",
+    "section": "OO2",
+    "nrc": "42340",
+    "sessions": [
+      {"day": "monday", "start": "10:00", "end": "11:00"},
+      {"day": "tuesday", "start": "10:00", "end": "11:00"},
+      {"day": "wednesday", "start": "10:00", "end": "11:00"},
+      {"day": "thursday", "start": "10:00", "end": "11:00"}
+    ]
   }
 ]
