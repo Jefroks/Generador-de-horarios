@@ -2,6 +2,7 @@
   {
     "id": "ia-oo1-martinez-guzman",
     "subject": "Técnicas de Inteligencia Artificial",
+    "program": "computer-science",
     "professor": "Gerardo Martínez Guzmán",
     "section": "OO1",
     "nrc": "56899",
@@ -14,6 +15,7 @@
   {
     "id": "ia-oo2-altamirano-robles",
     "subject": "Técnicas de Inteligencia Artificial",
+    "program": "computer-science",
     "professor": "Luis Carlos Altamirano Robles",
     "section": "OO2",
     "nrc": "56903",
@@ -26,6 +28,7 @@
   {
     "id": "admin-redes-oo1-ramirez-espitia",
     "subject": "Administración de Redes",
+    "program": "computer-science",
     "professor": "Carlos Mauricio Ramírez Espitia",
     "section": "OO1",
     "nrc": "56976",
@@ -38,6 +41,7 @@
   {
     "id": "admin-redes-oo2-romero-hernandez",
     "subject": "Administración de Redes",
+    "program": "computer-science",
     "professor": "Yeiny Romero Hernández",
     "section": "OO2",
     "nrc": "56992",
@@ -50,6 +54,7 @@
   {
     "id": "admin-redes-oo3-romero-hernandez",
     "subject": "Administración de Redes",
+    "program": "computer-science",
     "professor": "Yeiny Romero Hernández",
     "section": "OO3",
     "nrc": "56997",
@@ -62,6 +67,7 @@
   {
     "id": "admin-redes-oo4-romero-hernandez",
     "subject": "Administración de Redes",
+    "program": "computer-science",
     "professor": "Yeiny Romero Hernández",
     "section": "OO4",
     "nrc": "57001",
@@ -74,6 +80,7 @@
   {
     "id": "admin-redes-oo5-alcaraz-barrios",
     "subject": "Administración de Redes",
+    "program": "computer-science",
     "professor": "Marisol Alcaraz Barrios",
     "section": "OO5",
     "nrc": "57003",
@@ -86,6 +93,7 @@
   {
     "id": "admin-redes-oo6-rodriguez-bernal",
     "subject": "Administración de Redes",
+    "program": "computer-science",
     "professor": "Fernando Rodríguez Bernal",
     "section": "OO6",
     "nrc": "57014",
@@ -98,6 +106,7 @@
   {
     "id": "admin-redes-oo7-cuatzo-tonacatl",
     "subject": "Administración de Redes",
+    "program": "computer-science",
     "professor": "Gloria Cuatzo Tonacatl",
     "section": "OO7",
     "nrc": "57018",
@@ -110,6 +119,7 @@
   {
     "id": "empotrados-oo1-trinidad-garcia",
     "subject": "Sistemas Empotrados",
+    "program": "computer-science",
     "professor": "Gregorio Trinidad García",
     "section": "OO1",
     "nrc": "54679",
@@ -122,6 +132,7 @@
   {
     "id": "empotrados-oo2-mejia-palafox",
     "subject": "Sistemas Empotrados",
+    "program": "computer-science",
     "professor": "Juan Mejía Palafox",
     "section": "OO2",
     "nrc": "54698",
@@ -134,6 +145,7 @@
   {
     "id": "empotrados-oo4-hurtado-madrid",
     "subject": "Sistemas Empotrados",
+    "program": "computer-science",
     "professor": "José Miguel Hurtado Madrid",
     "section": "OO4",
     "nrc": "63091",
@@ -146,6 +158,7 @@
   {
     "id": "moviles-oo1-melendez-teodoro",
     "subject": "Desarrollo de Aplicaciones Móviles",
+    "program": "computer-science",
     "professor": "Augusto Meléndez Teodoro",
     "section": "OO1",
     "nrc": "54311",
@@ -158,6 +171,7 @@
   {
     "id": "moviles-oo2-perez-lucero",
     "subject": "Desarrollo de Aplicaciones Móviles",
+    "program": "computer-science",
     "professor": "Josué Pérez Lucero",
     "section": "OO2",
     "nrc": "54632",
@@ -170,6 +184,7 @@
   {
     "id": "tratamiento-info-oo1-sanchez-lopez",
     "subject": "Tratamiento de la Información",
+    "program": "computer-science",
     "professor": "Abraham Sánchez López",
     "section": "OO1",
     "nrc": "54007",
@@ -182,6 +197,7 @@
   {
     "id": "tratamiento-info-oo3-perez-de-celis",
     "subject": "Tratamiento de la Información",
+    "program": "computer-science",
     "professor": "María de la Concepción Pérez de Celis Herrero",
     "section": "OO3",
     "nrc": "62787",
@@ -194,6 +210,7 @@
   {
     "id": "procesamiento-imagenes-oo1-marcial-castillo",
     "subject": "Procesamiento Digital de Imágenes",
+    "program": "computer-science",
     "professor": "Luis René Marcial Castillo",
     "section": "OO1",
     "nrc": "43741",
@@ -206,6 +223,7 @@
   {
     "id": "procesamiento-imagenes-oo2-olmos-pineda",
     "subject": "Procesamiento Digital de Imágenes",
+    "program": "computer-science",
     "professor": "Iván Olmos Pineda",
     "section": "OO2",
     "nrc": "43727",
@@ -218,6 +236,7 @@
   {
     "id": "procesamiento-imagenes-oo3-ayaquica-martinez",
     "subject": "Procesamiento Digital de Imágenes",
+    "program": "computer-science",
     "professor": "Irene Olaya Ayaquica Martínez",
     "section": "OO3",
     "nrc": "43734",
@@ -230,6 +249,7 @@
   {
     "id": "admin-calidad-oo1-lira-gutierrez",
     "subject": "Administración de la Calidad",
+    "program": "business-administration",
     "professor": "Armando Lira Gutiérrez",
     "section": "OO1",
     "nrc": "41240",
@@ -243,6 +263,7 @@
   {
     "id": "admin-calidad-oo2-lira-gutierrez",
     "subject": "Administración de la Calidad",
+    "program": "business-administration",
     "professor": "Armando Lira Gutiérrez",
     "section": "OO2",
     "nrc": "41259",
@@ -256,6 +277,7 @@
   {
     "id": "admin-calidad-oo3-palacios-polo",
     "subject": "Administración de la Calidad",
+    "program": "business-administration",
     "professor": "María del Pilar Guadalupe Palacios Polo",
     "section": "OO3",
     "nrc": "41263",
@@ -269,6 +291,7 @@
   {
     "id": "admin-calidad-oo4-diaz-perez",
     "subject": "Administración de la Calidad",
+    "program": "business-administration",
     "professor": "Ricardo Díaz Pérez",
     "section": "OO4",
     "nrc": "41269",
@@ -282,6 +305,7 @@
   {
     "id": "comportamiento-consumidor-oo1-galaz-vega",
     "subject": "Comportamiento del Consumidor",
+    "program": "business-administration",
     "professor": "Rosa de las Nieves Galaz Vega",
     "section": "OO1",
     "nrc": "43841",
@@ -295,6 +319,7 @@
   {
     "id": "comportamiento-consumidor-oo2-velazquez-de-la-rosa",
     "subject": "Comportamiento del Consumidor",
+    "program": "business-administration",
     "professor": "Ylda Celia Velázquez de la Rosa",
     "section": "OO2",
     "nrc": "43844",
@@ -308,6 +333,7 @@
   {
     "id": "comportamiento-consumidor-oo3-velazquez-de-la-rosa",
     "subject": "Comportamiento del Consumidor",
+    "program": "business-administration",
     "professor": "Ylda Celia Velázquez de la Rosa",
     "section": "OO3",
     "nrc": "43848",
@@ -321,6 +347,7 @@
   {
     "id": "entorno-legal-negocios-oo1-benitez-armenta",
     "subject": "Entorno Legal de los Negocios",
+    "program": "business-administration",
     "professor": "Jaime Francisco Benítez Armenta",
     "section": "OO1",
     "nrc": "47898",
@@ -334,6 +361,7 @@
   {
     "id": "entorno-legal-negocios-oo2-benitez-armenta",
     "subject": "Entorno Legal de los Negocios",
+    "program": "business-administration",
     "professor": "Jaime Francisco Benítez Armenta",
     "section": "OO2",
     "nrc": "47952",
@@ -347,6 +375,7 @@
   {
     "id": "entorno-legal-negocios-oo3-largo-perez",
     "subject": "Entorno Legal de los Negocios",
+    "program": "business-administration",
     "professor": "Álvaro Largo Pérez",
     "section": "OO3",
     "nrc": "47958",
@@ -360,6 +389,7 @@
   {
     "id": "entorno-legal-negocios-oo4-mena-arrazola",
     "subject": "Entorno Legal de los Negocios",
+    "program": "business-administration",
     "professor": "Mario Luis Mena Arrazola",
     "section": "OO4",
     "nrc": "47966",
@@ -373,6 +403,7 @@
   {
     "id": "entorno-legal-negocios-oo5-ambriz-morales",
     "subject": "Entorno Legal de los Negocios",
+    "program": "business-administration",
     "professor": "Jesús Ambriz Morales",
     "section": "OO5",
     "nrc": "47975",
@@ -386,6 +417,7 @@
   {
     "id": "medios-digitales-oo1-torres-camacho",
     "subject": "Medios Digitales para Posicionar a la Empresa",
+    "program": "business-administration",
     "professor": "Tania Guadalupe Torres Camacho",
     "section": "OO1",
     "nrc": "51260",
@@ -396,6 +428,7 @@
   {
     "id": "medios-digitales-oo2-zenteno-vazquez",
     "subject": "Medios Digitales para Posicionar a la Empresa",
+    "program": "business-administration",
     "professor": "Ana Claudia Zenteno Vázquez",
     "section": "OO2",
     "nrc": "51276",
@@ -409,6 +442,7 @@
   {
     "id": "medios-digitales-oo3-santiago-diaz",
     "subject": "Medios Digitales para Posicionar a la Empresa",
+    "program": "business-administration",
     "professor": "María del Carmen Santiago Díaz",
     "section": "OO3",
     "nrc": "51278",
@@ -422,6 +456,7 @@
   {
     "id": "medios-digitales-oo4-tlaczani-conde",
     "subject": "Medios Digitales para Posicionar a la Empresa",
+    "program": "business-administration",
     "professor": "Esther Tlaczani Conde",
     "section": "OO4",
     "nrc": "51280",
@@ -435,6 +470,7 @@
   {
     "id": "medios-digitales-oo5-garcia-caraveo",
     "subject": "Medios Digitales para Posicionar a la Empresa",
+    "program": "business-administration",
     "professor": "José Lázaro García Caraveo",
     "section": "OO5",
     "nrc": "51284",
@@ -448,6 +484,7 @@
   {
     "id": "plan-negocios-oo1-casarrubias-sanchez",
     "subject": "Plan de Negocios",
+    "program": "business-administration",
     "professor": "César Guadalupe Casarrubias Sánchez",
     "section": "OO1",
     "nrc": "52245",
@@ -461,6 +498,7 @@
   {
     "id": "plan-negocios-oo2-tlaczani-romero",
     "subject": "Plan de Negocios",
+    "program": "business-administration",
     "professor": "Diana Paulina Tlaczani Romero",
     "section": "OO2",
     "nrc": "52250",
@@ -474,6 +512,7 @@
   {
     "id": "plan-negocios-oo3-montes-becerra",
     "subject": "Plan de Negocios",
+    "program": "business-administration",
     "professor": "José Emiliano Andrés Montes Becerra",
     "section": "OO3",
     "nrc": "52252",
@@ -487,6 +526,7 @@
   {
     "id": "plan-negocios-oo4-pineda-guerrero",
     "subject": "Plan de Negocios",
+    "program": "business-administration",
     "professor": "Gabriel Gilberto Pineda Guerrero",
     "section": "OO4",
     "nrc": "52257",
@@ -500,6 +540,7 @@
   {
     "id": "estadistica-negocios-oo1-morales-gonzalez",
     "subject": "Estadística Aplicada a los Negocios",
+    "program": "business-administration",
     "professor": "Justino Morales González",
     "section": "OO1",
     "nrc": "48261",
@@ -513,6 +554,7 @@
   {
     "id": "estadistica-negocios-oo2-morales-gonzalez",
     "subject": "Estadística Aplicada a los Negocios",
+    "program": "business-administration",
     "professor": "Justino Morales González",
     "section": "OO2",
     "nrc": "48268",
@@ -526,6 +568,7 @@
   {
     "id": "estadistica-negocios-oo3-marquez-camarillo",
     "subject": "Estadística Aplicada a los Negocios",
+    "program": "business-administration",
     "professor": "Rufino Asunción Márquez Camarillo",
     "section": "OO3",
     "nrc": "48273",
@@ -539,6 +582,7 @@
   {
     "id": "estadistica-negocios-oo4-perez-solis",
     "subject": "Estadística Aplicada a los Negocios",
+    "program": "business-administration",
     "professor": "Araceli Bertha Pérez Solís",
     "section": "OO4",
     "nrc": "48279",
@@ -552,6 +596,7 @@
   {
     "id": "estadistica-negocios-oo5-perez-solis",
     "subject": "Estadística Aplicada a los Negocios",
+    "program": "business-administration",
     "professor": "Araceli Bertha Pérez Solís",
     "section": "OO5",
     "nrc": "48283",
@@ -562,6 +607,7 @@
   {
     "id": "valor-compartido-oo1-gonzalez-trejo",
     "subject": "Creación del Valor Compartido",
+    "program": "business-administration",
     "professor": "José Roberto González Trejo",
     "section": "OO1",
     "nrc": "44700",
@@ -575,6 +621,7 @@
   {
     "id": "valor-compartido-oo2-vazquez-sanchez",
     "subject": "Creación del Valor Compartido",
+    "program": "business-administration",
     "professor": "Rosa Adriana Vázquez Sánchez",
     "section": "OO2",
     "nrc": "44703",

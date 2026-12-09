@@ -1,4 +1,5 @@
 import 'class_session.dart';
+import 'course_program.dart';
 
 class CourseOption {
   const CourseOption({
@@ -8,6 +9,7 @@ class CourseOption {
     required this.section,
     required this.nrc,
     required this.sessions,
+    this.program = CourseProgram.unassigned,
   });
 
   final String id;
@@ -16,6 +18,7 @@ class CourseOption {
   final String section;
   final String nrc;
   final List<ClassSession> sessions;
+  final CourseProgram program;
 
   String get displayName {
     final nrcLabel = nrc.trim().isEmpty ? '' : ' · NRC $nrc';

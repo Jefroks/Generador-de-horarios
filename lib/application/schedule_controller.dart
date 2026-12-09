@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../domain/entities/class_session.dart';
 import '../domain/entities/course_option.dart';
+import '../domain/entities/course_program.dart';
 import '../domain/entities/time_range.dart';
 import '../domain/entities/week_day.dart';
 import '../domain/repositories/course_option_repository.dart';
@@ -76,6 +77,7 @@ Future<void> load() async {
     required List<WeekDay> days,
     required String start,
     required String end,
+    CourseProgram program = CourseProgram.unassigned,
   }) async {
     final sessions = days
         .map(
@@ -93,6 +95,7 @@ Future<void> load() async {
       section: section.trim().isEmpty ? 'Sin sección' : section.trim(),
       nrc: nrc.trim(),
       sessions: sessions,
+      program: program,
     );
 
     options = [...options, option];

@@ -1,15 +1,20 @@
 import '../domain/entities/class_session.dart';
 import '../domain/entities/course_option.dart';
+import '../domain/entities/course_program.dart';
 
 class ScheduleCombinationService {
   List<List<CourseOption>> generateValidCombinations(List<CourseOption> candidates) {
-    final grouped = <String, List<CourseOption>>{};
+    final grouped = <(String, CourseProgram), List<CourseOption>>{};
 
     for (final option in candidates) {
-      grouped.putIfAbsent(option.subject.trim(), () => []).add(option);
+      grouped.putIfAbsent((option.subject.trim(), option.program), () => []).add(option);
     }
 
-    final subjects = grouped.keys.toList()..sort();
+    final subjects = grouped.keys.toList()
+      ..sort((a, b) {
+        final byTitle = a.$1.compareTo(b.$1);
+        return byTitle == 0 ? a.$2.index.compareTo(b.$2.index) : byTitle;
+      });
     final results = <List<CourseOption>>[];
 
     void backtrack(int index, List<CourseOption> current) {

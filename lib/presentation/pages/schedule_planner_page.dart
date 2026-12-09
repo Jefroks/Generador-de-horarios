@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../application/schedule_controller.dart';
 import '../../core/layout/app_breakpoints.dart';
 import '../../domain/entities/course_option.dart';
+import '../../domain/entities/course_program.dart';
 import '../widgets/combination_bar.dart';
 import '../widgets/course_option_form.dart';
 import '../widgets/course_option_tile.dart';
@@ -20,6 +21,12 @@ class SchedulePlannerPage extends StatefulWidget {
 class _SchedulePlannerPageState extends State<SchedulePlannerPage> {
   int _selectedMobileTab = 0;
   bool _isDesktopSidePanelCollapsed = false;
+  CourseProgram? _programFilter;
+
+  void _toggleSidePanel() {
+    setState(
+        () => _isDesktopSidePanelCollapsed = !_isDesktopSidePanelCollapsed);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +36,14 @@ class _SchedulePlannerPageState extends State<SchedulePlannerPage> {
       builder: (context, constraints) {
         final isDesktop = AppBreakpoints.isDesktop(constraints.maxWidth);
         final isMobile = AppBreakpoints.isMobile(constraints.maxWidth);
+        final sidePanel = _SidePanel(
+          controller: controller,
+          programFilter: _programFilter,
+          onProgramFilterChanged: (program) {
+            setState(() => _programFilter = program);
+          },
+          onCollapse: isDesktop ? _toggleSidePanel : null,
+        );
 
         return Scaffold(
           appBar: AppBar(
@@ -54,16 +69,13 @@ class _SchedulePlannerPageState extends State<SchedulePlannerPage> {
                       ? _DesktopLayout(
                           controller: controller,
                           sidePanelCollapsed: _isDesktopSidePanelCollapsed,
-                          onToggleSidePanel: () {
-                            setState(
-                              () => _isDesktopSidePanelCollapsed =
-                                  !_isDesktopSidePanelCollapsed,
-                            );
-                          },
+                          onToggleSidePanel: _toggleSidePanel,
+                          sidePanel: sidePanel,
                         )
                       : _MobileLayout(
                           controller: controller,
                           selectedTab: _selectedMobileTab,
+                          sidePanel: sidePanel,
                         ),
                 ),
           bottomNavigationBar: isDesktop
@@ -71,6 +83,8 @@ class _SchedulePlannerPageState extends State<SchedulePlannerPage> {
               : NavigationBar(
                   selectedIndex: _selectedMobileTab,
                   onDestinationSelected: (index) {
+                    if (index == _selectedMobileTab) return;
+                    FocusManager.instance.primaryFocus?.unfocus();
                     setState(() => _selectedMobileTab = index);
                   },
                   destinations: const [
@@ -97,11 +111,13 @@ class _DesktopLayout extends StatelessWidget {
     required this.controller,
     required this.sidePanelCollapsed,
     required this.onToggleSidePanel,
+    required this.sidePanel,
   });
 
   final ScheduleController controller;
   final bool sidePanelCollapsed;
   final VoidCallback onToggleSidePanel;
+  final Widget sidePanel;
 
   static const double _expandedPanelWidth = 420;
   static const double _collapsedPanelWidth = 64;
@@ -114,13 +130,16 @@ class _DesktopLayout extends StatelessWidget {
         AnimatedContainer(
           duration: const Duration(milliseconds: 260),
           curve: Curves.easeInOutCubic,
-          width: sidePanelCollapsed ? _collapsedPanelWidth : _expandedPanelWidth,
+          width:
+              sidePanelCollapsed ? _collapsedPanelWidth : _expandedPanelWidth,
           child: ClipRect(
             child: sidePanelCollapsed
                 ? _CollapsedSidePanel(onExpand: onToggleSidePanel)
-                : _SidePanel(
-                    controller: controller,
-                    onCollapse: onToggleSidePanel,
+                : OverflowBox(
+                    alignment: Alignment.topLeft,
+                    minWidth: _expandedPanelWidth,
+                    maxWidth: _expandedPanelWidth,
+                    child: sidePanel,
                   ),
           ),
         ),
@@ -143,7 +162,7 @@ class _CollapsedSidePanel extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerHighest.withValues(
-          alpha: (0.35 * 0xFF),
+          alpha: 0.35,
         ),
       ),
       child: Column(
@@ -178,18 +197,26 @@ class _MobileLayout extends StatelessWidget {
   const _MobileLayout({
     required this.controller,
     required this.selectedTab,
+    required this.sidePanel,
   });
 
   final ScheduleController controller;
   final int selectedTab;
+  final Widget sidePanel;
 
   @override
   Widget build(BuildContext context) {
-    if (selectedTab == 0) {
-      return _ScheduleArea(controller: controller);
-    }
-
-    return _SidePanel(controller: controller);
+    return IndexedStack(
+      index: selectedTab,
+      sizing: StackFit.expand,
+      children: [
+        ExcludeFocus(
+          excluding: selectedTab != 0,
+          child: _ScheduleArea(controller: controller),
+        ),
+        ExcludeFocus(excluding: selectedTab != 1, child: sidePanel),
+      ],
+    );
   }
 }
 
@@ -215,80 +242,186 @@ class _ScheduleArea extends StatelessWidget {
   }
 }
 
-class _SidePanel extends StatelessWidget {
+class _SidePanel extends StatefulWidget {
   const _SidePanel({
     required this.controller,
+    required this.programFilter,
+    required this.onProgramFilterChanged,
     this.onCollapse,
   });
 
   final ScheduleController controller;
+  final CourseProgram? programFilter;
+  final ValueChanged<CourseProgram?> onProgramFilterChanged;
   final VoidCallback? onCollapse;
 
   @override
+  State<_SidePanel> createState() => _SidePanelState();
+}
+
+class _SidePanelState extends State<_SidePanel> {
+  final _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final grouped = <String, List<CourseOption>>{};
+    final controller = widget.controller;
+    final selectedProgram = widget.programFilter;
+    final grouped = <CourseProgram, Map<String, List<CourseOption>>>{};
     for (final option in controller.options) {
-      grouped.putIfAbsent(option.subject, () => []).add(option);
+      if (selectedProgram != null && option.program != selectedProgram) {
+        continue;
+      }
+      final subjects = grouped.putIfAbsent(option.program, () => {});
+      subjects.putIfAbsent(option.subject, () => []).add(option);
     }
 
-    final width = MediaQuery.sizeOf(context).width;
-    final isMobile = AppBreakpoints.isMobile(width);
+    final theme = Theme.of(context);
+    final isMobile = AppBreakpoints.isMobile(MediaQuery.sizeOf(context).width);
+    final padding = isMobile ? 12.0 : 16.0;
+    final form = CourseOptionForm(
+      defaultProgram: selectedProgram ?? CourseProgram.unassigned,
+      showHeading: !isMobile,
+    );
+    final freeTimeSummary = FreeTimeSummary(options: controller.activeSchedule);
 
-    return ListView(
-      key: const PageStorageKey<String>('professors-side-panel-list'),
-      padding: EdgeInsets.all(isMobile ? 12 : 16),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (!isMobile) ...[
-          Row(
+        Padding(
+          padding: EdgeInsets.fromLTRB(padding, padding, padding, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: Text(
-                  'Selección de profesores',
-                  style: Theme.of(context).textTheme.titleMedium,
+              if (!isMobile) ...[
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Selección de profesores',
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ),
+                    if (widget.onCollapse != null)
+                      IconButton.filledTonal(
+                        tooltip: 'Colapsar selección de profesores',
+                        icon: const Icon(Icons.chevron_left),
+                        onPressed: widget.onCollapse,
+                      ),
+                  ],
                 ),
-              ),
-              IconButton.filledTonal(
-                tooltip: 'Colapsar selección de profesores',
-                icon: const Icon(Icons.chevron_left),
-                onPressed: onCollapse,
+                const SizedBox(height: 12),
+              ],
+              InputDecorator(
+                decoration: const InputDecoration(
+                  labelText: 'Carrera',
+                  border: OutlineInputBorder(),
+                  floatingLabelBehavior: FloatingLabelBehavior.always,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12),
+                ),
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton<CourseProgram>(
+                    value: selectedProgram,
+                    isExpanded: true,
+                    itemHeight: null,
+                    items: [
+                      const DropdownMenuItem(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12),
+                          child: Text('Todas las carreras'),
+                        ),
+                      ),
+                      for (final program in CourseProgram.values)
+                        DropdownMenuItem(
+                          value: program,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: Text(program.label),
+                          ),
+                        ),
+                    ],
+                    onChanged: (program) {
+                      if (_scrollController.hasClients) {
+                        _scrollController.jumpTo(0);
+                      }
+                      widget.onProgramFilterChanged(program);
+                    },
+                  ),
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
-        ],
-        const CourseOptionForm(),
-        SizedBox(height: isMobile ? 12 : 16),
-        FreeTimeSummary(options: controller.activeSchedule),
-        SizedBox(height: isMobile ? 12 : 16),
-        Text(
-          'Hay opciones de profesores precargadas en la base de datos.',
-          style: Theme.of(context).textTheme.bodySmall,
         ),
-        SizedBox(height: isMobile ? 12 : 16),
-        Text('Profesores cargados', style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 8),
-        ...grouped.entries.map(
-          (entry) => Card(
-            key: ValueKey('card-${entry.key}'),
-            child: ExpansionTile(
-              key: PageStorageKey<String>('subject-expansion-${entry.key}'),
-              initiallyExpanded: !isMobile,
-              maintainState: true,
-              title: Text(entry.key),
-              children: entry.value
-                  .map(
-                    (option) => CourseOptionTile(
-                      option: option,
-                      selected: controller.selectedCandidateIds.contains(option.id),
-                      onChanged: (selected) => controller.toggleCandidate(option.id, selected),
-                      onDelete: () => controller.deleteOption(option.id),
+        Expanded(
+          child: ListView(
+            key: const PageStorageKey<String>('professors-side-panel-list'),
+            controller: _scrollController,
+            padding: EdgeInsets.all(padding),
+            children: [
+              if (isMobile)
+                Card(
+                  child: ExpansionTile(
+                    key: const PageStorageKey<String>('manual-course-option'),
+                    maintainState: true,
+                    title: const Text('Agregar profesor/materia'),
+                    children: [form],
+                  ),
+                )
+              else ...[
+                form,
+                SizedBox(height: padding),
+                freeTimeSummary,
+              ],
+              SizedBox(height: padding),
+              Text('Profesores cargados', style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              if (grouped.isEmpty) const Text('No hay materias en esta vista.'),
+              for (final program
+                  in CourseProgram.values.where(grouped.containsKey)) ...[
+                if (selectedProgram == null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
+                    child: Semantics(
+                      header: true,
+                      child: Text(program.label,
+                          style: theme.textTheme.titleSmall),
                     ),
-                  )
-                  .toList(),
-            ),
+                  ),
+                for (final entry in grouped[program]!.entries)
+                  Card(
+                    key: ValueKey((program, entry.key)),
+                    child: ExpansionTile(
+                      key: PageStorageKey((program, entry.key)),
+                      initiallyExpanded: !isMobile,
+                      maintainState: true,
+                      title: Text(entry.key),
+                      children: [
+                        for (final option in entry.value)
+                          CourseOptionTile(
+                            option: option,
+                            selected: controller.selectedCandidateIds
+                                .contains(option.id),
+                            onChanged: (selected) =>
+                                controller.toggleCandidate(option.id, selected),
+                            onDelete: () => controller.deleteOption(option.id),
+                          ),
+                      ],
+                    ),
+                  ),
+              ],
+              if (isMobile) ...[
+                SizedBox(height: padding),
+                freeTimeSummary,
+              ],
+              const SizedBox(height: 24),
+            ],
           ),
         ),
-        const SizedBox(height: 24),
       ],
     );
   }
