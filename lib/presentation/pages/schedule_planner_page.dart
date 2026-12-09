@@ -1,8 +1,12 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 
 import '../../application/schedule_controller.dart';
 import '../../core/layout/app_breakpoints.dart';
+import '../../core/utils/png_download.dart';
 import '../../domain/entities/course_option.dart';
 import '../../domain/entities/course_program.dart';
 import '../widgets/combination_bar.dart';
@@ -19,13 +23,53 @@ class SchedulePlannerPage extends StatefulWidget {
 }
 
 class _SchedulePlannerPageState extends State<SchedulePlannerPage> {
+  final _imageBoundaryKey = GlobalKey();
   int _selectedMobileTab = 0;
   bool _isDesktopSidePanelCollapsed = false;
   CourseProgram? _programFilter;
+  List<CourseOption>? _imageOptions;
 
   void _toggleSidePanel() {
     setState(
         () => _isDesktopSidePanelCollapsed = !_isDesktopSidePanelCollapsed);
+  }
+
+  Future<void> _downloadSchedule(ScheduleController controller) async {
+    if (_imageOptions != null || controller.validCombinations.isEmpty) return;
+
+    final combination = controller.selectedCombinationIndex + 1;
+    setState(() => _imageOptions = List.of(controller.activeSchedule));
+
+    try {
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted) return;
+
+      final boundary = _imageBoundaryKey.currentContext!.findRenderObject()
+          as RenderRepaintBoundary;
+      final image = await boundary.toImage(pixelRatio: 3);
+      try {
+        final png = await image.toByteData(format: ui.ImageByteFormat.png);
+        if (png == null) throw StateError('No se generó el PNG.');
+        if (!mounted) return;
+        downloadPng(
+          png.buffer.asUint8List(png.offsetInBytes, png.lengthInBytes),
+          'horario-opcion-$combination.png',
+        );
+      } finally {
+        image.dispose();
+      }
+    } catch (error) {
+      debugPrint('Error al descargar el horario: $error');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('No se pudo descargar la imagen. Intenta de nuevo.'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _imageOptions = null);
+    }
   }
 
   @override
@@ -36,6 +80,20 @@ class _SchedulePlannerPageState extends State<SchedulePlannerPage> {
       builder: (context, constraints) {
         final isDesktop = AppBreakpoints.isDesktop(constraints.maxWidth);
         final isMobile = AppBreakpoints.isMobile(constraints.maxWidth);
+        final imageOptions = _imageOptions;
+        final downloadLabel =
+            imageOptions == null ? 'Descargar imagen' : 'Preparando imagen';
+        final downloadIcon = imageOptions == null
+            ? const Icon(Icons.download_outlined)
+            : const SizedBox.square(
+                dimension: 18,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              );
+        final canDownload = imageOptions == null &&
+            !controller.isLoading &&
+            controller.validCombinations.isNotEmpty;
+        final onDownload =
+            canDownload ? () => _downloadSchedule(controller) : null;
         final sidePanel = _SidePanel(
           controller: controller,
           programFilter: _programFilter,
@@ -45,10 +103,22 @@ class _SchedulePlannerPageState extends State<SchedulePlannerPage> {
           onCollapse: isDesktop ? _toggleSidePanel : null,
         );
 
-        return Scaffold(
+        final scaffold = Scaffold(
           appBar: AppBar(
             title: Text(isMobile ? 'Horarios' : 'Generador visual de horarios'),
             actions: [
+              if (isDesktop)
+                TextButton.icon(
+                  onPressed: onDownload,
+                  icon: downloadIcon,
+                  label: Text(downloadLabel),
+                )
+              else if (_selectedMobileTab == 0)
+                IconButton(
+                  onPressed: onDownload,
+                  icon: downloadIcon,
+                  tooltip: downloadLabel,
+                ),
               Padding(
                 padding: EdgeInsets.only(right: isMobile ? 8 : 16),
                 child: Center(
@@ -100,6 +170,32 @@ class _SchedulePlannerPageState extends State<SchedulePlannerPage> {
                     ),
                   ],
                 ),
+        );
+
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            if (imageOptions != null)
+              ExcludeSemantics(
+                child: IgnorePointer(
+                  child: ClipRect(
+                    child: OverflowBox(
+                      alignment: Alignment.topLeft,
+                      minWidth: ScheduleExportGrid.width,
+                      maxWidth: ScheduleExportGrid.width,
+                      minHeight: ScheduleExportGrid.height,
+                      maxHeight: ScheduleExportGrid.height,
+                      // El área de captura se pinta completa detrás del Scaffold.
+                      child: RepaintBoundary(
+                        key: _imageBoundaryKey,
+                        child: ScheduleExportGrid(options: imageOptions),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            scaffold,
+          ],
         );
       },
     );

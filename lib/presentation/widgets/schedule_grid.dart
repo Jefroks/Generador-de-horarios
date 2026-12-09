@@ -70,24 +70,12 @@ class _ScheduleGridState extends State<ScheduleGrid> {
                         controller: _verticalController,
                         child: SizedBox(
                           height: totalHeight,
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _TimeColumn(
-                                hourHeight: hourHeight,
-                                width: timeColumnWidth,
-                                compact: isMobile,
-                              ),
-                              ...WeekDay.values.map(
-                                (day) => _DayColumn(
-                                  day: day,
-                                  options: widget.options,
-                                  width: dayColumnWidth,
-                                  hourHeight: hourHeight,
-                                  compact: isMobile,
-                                ),
-                              ),
-                            ],
+                          child: _WeekColumns(
+                            options: widget.options,
+                            hourHeight: hourHeight,
+                            timeColumnWidth: timeColumnWidth,
+                            dayColumnWidth: dayColumnWidth,
+                            compact: isMobile,
                           ),
                         ),
                       ),
@@ -103,6 +91,144 @@ class _ScheduleGridState extends State<ScheduleGrid> {
   }
 }
 
+class ScheduleExportGrid extends StatelessWidget {
+  const ScheduleExportGrid({super.key, required this.options});
+
+  final List<CourseOption> options;
+
+  static const double width = 1344;
+  static const double height =
+      2 * _padding + _HeaderRow.regularHeight + _weekHeight + _endLabelHeight;
+
+  static const double _padding = 20;
+  static const double _hourHeight = 88;
+  static const double _timeColumnWidth = 74;
+  static const double _endLabelHeight = 20;
+  static const double _weekHeight =
+      (AppTime.endHour - AppTime.startHour) * _hourHeight;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final lightTheme = theme.brightness == Brightness.light
+        ? theme
+        : ThemeData(
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: theme.colorScheme.primary,
+            ),
+            useMaterial3: theme.useMaterial3,
+          );
+    final dayColumnWidth =
+        (width - 2 * _padding - _timeColumnWidth) / WeekDay.values.length;
+
+    return SizedBox(
+      width: width,
+      height: height,
+      child: Theme(
+        data: lightTheme,
+        child: MediaQuery.withNoTextScaling(
+          child: Material(
+            color: Colors.white,
+            textStyle: lightTheme.textTheme.bodyMedium,
+            child: Padding(
+              padding: const EdgeInsets.all(_padding),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: Border(
+                        top: BorderSide(color: lightTheme.dividerColor),
+                        left: BorderSide(color: lightTheme.dividerColor),
+                        right: BorderSide(color: lightTheme.dividerColor),
+                      ),
+                    ),
+                    child: Column(
+                      children: [
+                        _HeaderRow(
+                          timeColumnWidth: _timeColumnWidth,
+                          dayColumnWidth: dayColumnWidth,
+                          compact: false,
+                        ),
+                        SizedBox(
+                          height: _weekHeight,
+                          child: _WeekColumns(
+                            options: options,
+                            hourHeight: _hourHeight,
+                            timeColumnWidth: _timeColumnWidth,
+                            dayColumnWidth: dayColumnWidth,
+                            compact: false,
+                            forExport: true,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    width: _timeColumnWidth,
+                    height: _endLabelHeight,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        '${AppTime.endHour}:00',
+                        textAlign: TextAlign.center,
+                        style: lightTheme.textTheme.labelLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _WeekColumns extends StatelessWidget {
+  const _WeekColumns({
+    required this.options,
+    required this.hourHeight,
+    required this.timeColumnWidth,
+    required this.dayColumnWidth,
+    required this.compact,
+    this.forExport = false,
+  });
+
+  final List<CourseOption> options;
+  final double hourHeight;
+  final double timeColumnWidth;
+  final double dayColumnWidth;
+  final bool compact;
+  final bool forExport;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _TimeColumn(
+          hourHeight: hourHeight,
+          width: timeColumnWidth,
+          compact: compact,
+        ),
+        for (final day in WeekDay.values)
+          _DayColumn(
+            day: day,
+            options: options,
+            width: dayColumnWidth,
+            hourHeight: hourHeight,
+            compact: compact,
+            forExport: forExport,
+          ),
+      ],
+    );
+  }
+}
+
 class _HeaderRow extends StatelessWidget {
   const _HeaderRow({
     required this.timeColumnWidth,
@@ -114,10 +240,12 @@ class _HeaderRow extends StatelessWidget {
   final double dayColumnWidth;
   final bool compact;
 
+  static const double regularHeight = 56;
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: compact ? 44 : 56,
+      height: compact ? 44 : regularHeight,
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: Theme.of(context).dividerColor)),
       ),
@@ -202,6 +330,7 @@ class _DayColumn extends StatelessWidget {
     required this.width,
     required this.hourHeight,
     required this.compact,
+    required this.forExport,
   });
 
   final WeekDay day;
@@ -209,6 +338,7 @@ class _DayColumn extends StatelessWidget {
   final double width;
   final double hourHeight;
   final bool compact;
+  final bool forExport;
 
   @override
   Widget build(BuildContext context) {
@@ -249,17 +379,22 @@ class _DayColumn extends StatelessWidget {
             final start = TimeUtils.parseTimeToMinutes(visualClass.sessionStart);
             final end = TimeUtils.parseTimeToMinutes(visualClass.sessionEnd);
             final top = ((start - AppTime.startMinutes) / 60) * hourHeight;
-            final height = math.max(36.0, ((end - start) / 60) * hourHeight - 4);
+            final durationHeight = ((end - start) / 60) * hourHeight;
+            final verticalGap = forExport ? math.min(4.0, durationHeight / 3) : 4.0;
+            final height = forExport
+                ? durationHeight - verticalGap
+                : math.max(36.0, durationHeight - verticalGap);
             final horizontalInset = compact ? 4.0 : 8.0;
 
             return Positioned(
               left: horizontalInset,
               right: horizontalInset,
-              top: top + 2,
+              top: top + verticalGap / 2,
               height: height,
               child: _ClassBlock(
                 visualClass: visualClass,
                 compact: compact,
+                forExport: forExport,
               ),
             );
           }),
@@ -273,17 +408,21 @@ class _ClassBlock extends StatelessWidget {
   const _ClassBlock({
     required this.visualClass,
     required this.compact,
+    required this.forExport,
   });
 
   final _VisualClass visualClass;
   final bool compact;
+  final bool forExport;
 
   @override
   Widget build(BuildContext context) {
     final color = _colorFor(visualClass.option.subject, context);
 
     return Container(
-      padding: EdgeInsets.all(compact ? 6 : 8),
+      padding: forExport
+          ? const EdgeInsets.symmetric(horizontal: 6, vertical: 2)
+          : EdgeInsets.all(compact ? 6 : 8),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.18),
         border: Border.all(color: color, width: 1.2),
@@ -302,11 +441,24 @@ class _ClassBlock extends StatelessWidget {
           final professorSize = compact ? 12.8 : (spacious ? 15.5 : 14.0);
           final detailSize = compact ? 12.4 : (spacious ? 14.5 : 13.2);
           final nrc = visualClass.option.nrc.trim();
+          final timeLine = '${visualClass.sessionStart}-${visualClass.sessionEnd}';
           final nrcLine = nrc.isEmpty
               ? visualClass.option.section
               : 'NRC $nrc · ${visualClass.option.section}';
-          final showProfessor = availableHeight >= (compact ? 44 : 48);
-          final showSection = !compact && availableHeight >= 82;
+          final showProfessor = forExport || availableHeight >= (compact ? 44 : 48);
+          final showSection = !forExport && !compact && availableHeight >= 82;
+
+          if (forExport && availableHeight < 30) {
+            return FittedBox(
+              alignment: Alignment.centerLeft,
+              fit: BoxFit.scaleDown,
+              child: Text(
+                '${visualClass.option.subject} · $nrcLine\n'
+                '${visualClass.option.professor} · $timeLine',
+                style: const TextStyle(fontSize: 12, height: 1.05),
+              ),
+            );
+          }
 
           return FittedBox(
             alignment: Alignment.topLeft,
@@ -319,8 +471,8 @@ class _ClassBlock extends StatelessWidget {
                 children: [
                   Text(
                     visualClass.option.subject,
-                    maxLines: compact ? 1 : 2,
-                    overflow: TextOverflow.ellipsis,
+                    maxLines: forExport ? null : (compact ? 1 : 2),
+                    overflow: forExport ? null : TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: subjectSize,
                       fontWeight: FontWeight.w800,
@@ -329,8 +481,8 @@ class _ClassBlock extends StatelessWidget {
                   ),
                   Text(
                     nrcLine,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    maxLines: forExport ? null : 1,
+                    overflow: forExport ? null : TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: detailSize,
                       fontWeight: FontWeight.w800,
@@ -340,8 +492,8 @@ class _ClassBlock extends StatelessWidget {
                   if (showProfessor)
                     Text(
                       visualClass.option.professor,
-                      maxLines: compact ? 1 : 2,
-                      overflow: TextOverflow.ellipsis,
+                      maxLines: forExport ? null : (compact ? 1 : 2),
+                      overflow: forExport ? null : TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: professorSize,
                         fontWeight: FontWeight.w600,
@@ -349,7 +501,7 @@ class _ClassBlock extends StatelessWidget {
                       ),
                     ),
                   Text(
-                    '${visualClass.sessionStart}-${visualClass.sessionEnd}',
+                    timeLine,
                     style: TextStyle(
                       fontSize: detailSize,
                       fontWeight: FontWeight.w600,
