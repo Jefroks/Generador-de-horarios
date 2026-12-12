@@ -123,6 +123,12 @@ Future<void> load() async {
     notifyListeners();
   }
 
+  void clearSelection() {
+    selectedCandidateIds.clear();
+    generateCombinations();
+    notifyListeners();
+  }
+
   void selectCombination(int index) {
     selectedCombinationIndex = index;
     notifyListeners();

@@ -98,7 +98,9 @@ class _SchedulePlannerPageState extends State<SchedulePlannerPage> {
           controller: controller,
           programFilter: _programFilter,
           onProgramFilterChanged: (program) {
+            if (_programFilter == program) return;
             setState(() => _programFilter = program);
+            controller.clearSelection();
           },
           onCollapse: isDesktop ? _toggleSidePanel : null,
         );
